@@ -1,0 +1,75 @@
+.autocomplete {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+  }
+  
+  .autocomplete-input-wrapper {
+    position: relative;
+  }
+  
+  .autocomplete-input {
+    width: 100%;
+    padding: 10px 40px 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+  }
+  
+  .autocomplete-input:focus {
+    outline: none;
+    border-color: #2196f3;
+    box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.2);
+  }
+  
+  .autocomplete-spinner {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  
+  .autocomplete-suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #ddd;
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+    max-height: 300px;
+    overflow-y: auto;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  .autocomplete-suggestion {
+    padding: 12px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .autocomplete-suggestion:last-child {
+    border-bottom: none;
+  }
+  
+  .autocomplete-suggestion:hover,
+  .autocomplete-suggestion.selected {
+    background-color: #f5f5f5;
+  }
+  
+  .autocomplete-suggestion mark {
+    background-color: #ffeb3b;
+    font-weight: bold;
+  }
+  
+  .autocomplete-error,
+  .autocomplete-empty {
+    padding: 12px;
+    color: #666;
+    font-style: italic;
+  }
