@@ -1,0 +1,48 @@
+/* Default canvas for previews. Every rule is wrapped in :where() so it has zero
+   specificity: any body / html / * rule in your own solution CSS overrides it. */
+
+:where(html) {
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+}
+:where(*, *::before, *::after) {
+  box-sizing: border-box;
+}
+:where(body) {
+  margin: 0;
+  padding: 32px;
+  min-height: 100vh;
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  color: #030712;
+  /* gray-100 with a faint grid: softer than plain white */
+  background-color: #f3f4f6;
+  background-image:
+    linear-gradient(rgb(3 7 18 / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(3 7 18 / 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* dark canvas (toggle in the preview toolbar) */
+:where(html[data-theme="dark"]) {
+  color-scheme: dark;
+}
+:where(html[data-theme="dark"] body) {
+  color: #f9fafb;
+  background-color: #111827;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+}
+
+/* shown when a version throws */
+.crash {
+  border: 1px solid #dc2626;
+  border-radius: 8px;
+  padding: 16px;
+  color: #dc2626;
+  background: #fff5f5;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+.crash pre { white-space: pre-wrap; font-size: 12px; color: #1f2333; max-height: 300px; overflow: auto; }
+.crash button { padding: 6px 12px; border-radius: 6px; border: 1px solid #dc2626; background: #fff; color: #dc2626; cursor: pointer; }

@@ -1,0 +1,6 @@
+{
+  "title": "Toast Notifications",
+  "difficulty": "medium",
+  "tags": ["hooks", "timers", "a11y"],
+  "prompt": "Build a toast system with success / error / warning / info variants, auto-dismiss after a duration, manual close, a max stack size and a 'clear all' action."
+}

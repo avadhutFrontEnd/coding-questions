@@ -1,0 +1,9 @@
+{
+  "title": "Contact Form",
+  "difficulty": "easy",
+  "tags": ["forms", "a11y", "styling"],
+  "prompt": "Build a contact form with Name, Email and Message fields and a Send button. Every input needs a matching <label>. The form must POST to https://questions.greatfrontend.com/api/questions/contact-form (use the action and method attributes); submitForm (provided) checks those and sends the data.",
+  "links": [
+    "https://www.greatfrontend.com/questions/user-interface/contact-form"
+  ]
+}

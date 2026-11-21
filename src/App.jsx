@@ -1,16 +1,22 @@
-import ToastUI from "./Components/ToastComponents/ToastUI";
-import "./toast.css";
-import "./Components/Autocomplete/Autocomplete.css";
-import AutocompleteContainer from "./Components/Autocomplete/AutocompleteContainer";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import Layout, { Home } from "./app/Layout";
+import QuestionPage, { LatestRedirect } from "./app/QuestionPage";
+import VersionHost from "./app/VersionHost";
 
-function App() {
-
+// Router + layout only. The URL is the selection: /q/:qid/:vid
+export default function App() {
   return (
-    <>
-      <ToastUI />
-      <AutocompleteContainer />
-    </>
-  )
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="q/:qid" element={<QuestionPage />}>
+            <Route index element={<LatestRedirect />} />
+            <Route path=":vid" element={<VersionHost />} />
+          </Route>
+          <Route path="*" element={<p className="muted">Page not found.</p>} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
 }
-
-export default App

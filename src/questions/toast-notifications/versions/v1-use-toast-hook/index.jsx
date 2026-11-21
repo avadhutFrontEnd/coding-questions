@@ -1,5 +1,6 @@
 import ToastContainer from "./ToastContainer";
-import useToast from "../../Hooks/useToast";
+import useToast from "./useToast";
+import "./toast.css";
 
 const ToastUI = () => {
   const { toasts, success, error, warning, info, removeToast, clearAll } =

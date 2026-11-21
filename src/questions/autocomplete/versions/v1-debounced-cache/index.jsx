@@ -1,4 +1,5 @@
 import Autocomplete from "./Autocomplete";
+import "./Autocomplete.css";
 
 function AutocompleteContainer() {
   const fetchSuggestions = async (query) => {

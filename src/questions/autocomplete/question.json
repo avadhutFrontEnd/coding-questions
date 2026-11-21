@@ -1,0 +1,12 @@
+{
+  "title": "Autocomplete",
+  "difficulty": "hard",
+  "tags": [
+    "debounce",
+    "caching",
+    "keyboard-nav",
+    "a11y"
+  ],
+  "prompt": "Build a search input that fetches suggestions as you type: debounce requests, cache results, support arrow-key navigation + Enter/Escape, highlight the matched text, and show loading / empty / error states.",
+  "links": []
+}

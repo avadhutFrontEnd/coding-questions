@@ -1,0 +1,490 @@
+:root {
+  --bg-base: #e3e3e3;
+  --bg-peach: #f5a691;
+  --bg-lavender: #be9dee;
+  --bg-pink: #f0d8dd;
+  --bg-gray: #f0f0f0;
+
+  --background-main: radial-gradient(
+      ellipse 55% 45% at 5% 100%,
+      rgba(245, 166, 145, 0.65),
+      transparent 80%
+    ),
+    radial-gradient(
+      ellipse 60% 50% at 100% 100%,
+      rgba(190, 157, 238, 0.65),
+      transparent 80%
+    ),
+    linear-gradient(180deg, #e3e3e3 0%, #e3e3e3 55%, #e9e1e6 100%);
+
+  /* composer tokens (from the screenshot) */
+  --card: #fdfdfd;
+  --text: #111111;
+  --placeholder: #8a8a8a;
+  --icon: #6b6b6b;
+  --border: #e4e4e4;
+  --btn-bg: #ffffff;
+  --btn-active: #ececec;
+  --send-bg: #e9e9e9;
+  --accent-green: #3fb950;
+  --accent-orange: #f0641e;
+
+  /* ---------- radius ---------- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 999px;
+
+  /* ---------- shadows ---------- */
+  --shadow-sm: 0 1px 3px rgba(32, 52, 58, 0.05);
+  --shadow-md: 0 4px 12px rgba(32, 52, 58, 0.07);
+  --shadow-lg: 0 12px 28px rgba(32, 52, 58, 0.1);
+
+  /* ---------- spacing ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--background-main);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* plain light gray, like the screenshot */
+body[data-bg="gray"] {
+  background: var(--bg-gray);
+}
+
+button,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* ---------- background switch (top) ---------- */
+.bg-switch {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-md);
+}
+
+.bg-switch__option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-full);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--icon);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.bg-switch__option:hover {
+  color: var(--text);
+}
+
+.bg-switch__option.is-selected {
+  background: #ffffff;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+
+.bg-switch__option:focus-visible {
+  outline: 2px solid var(--accent-orange);
+  outline-offset: 2px;
+}
+
+.bg-switch__swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.bg-switch__swatch--gradient {
+  background: linear-gradient(135deg, var(--bg-peach), var(--bg-lavender));
+}
+
+.bg-switch__swatch--gray {
+  background: var(--bg-gray);
+}
+
+/* ---------- card ---------- */
+.App {
+  max-width: 640px;
+  min-height: 100px;
+  margin: 160px auto var(--space-12); /* room for the menu that opens upward */
+  padding: var(--space-5) var(--space-4) var(--space-4);
+  background: var(--card);
+  border: none;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* ---------- text area ---------- */
+.composer__field {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: 0 var(--space-3);
+}
+
+.composer__input {
+  flex: 1;
+  min-height: 28px;
+  max-height: 240px;
+  resize: none;
+  border: none;
+  background: transparent;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  caret-color: var(--accent-orange);
+  overflow-y: auto;
+  /* typed text is grey while the box is not focused ... */
+  color: var(--placeholder);
+  transition: color 0.15s;
+}
+
+/* ... and turns dark once you click into it */
+.composer__input:focus {
+  color: var(--text);
+}
+
+.composer__input::placeholder {
+  color: var(--placeholder);
+}
+
+/* live voice transcript (shown instead of the textarea while recording) */
+.composer__live {
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.composer__caret {
+  display: inline-block;
+  width: 3px;
+  height: 1.25em;
+  margin-right: 2px;
+  vertical-align: text-bottom;
+  border-radius: 2px;
+  background: var(--accent-orange);
+  animation: blink 1s steps(1) infinite;
+}
+
+/* words still being recognised: faded + blurred */
+.composer__interim {
+  color: var(--placeholder);
+  filter: blur(2.5px);
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+}
+
+/* orange "listening" dot, top-right (voice input is on) */
+.composer__status {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  place-items: center;
+}
+
+.composer__status::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-orange);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    transform: scale(0.7);
+    opacity: 0.6;
+  }
+}
+
+/* ---------- toolbar ---------- */
+.composer__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.composer__group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.popover-anchor {
+  position: relative;
+}
+
+/* shared button base */
+.icon-btn,
+.pill-btn,
+.ghost-btn,
+.plain-btn,
+.send-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: 56px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    opacity 0.15s,
+    box-shadow 0.15s;
+}
+
+.icon-btn:focus-visible,
+.pill-btn:focus-visible,
+.ghost-btn:focus-visible,
+.plain-btn:focus-visible,
+.send-btn:focus-visible,
+.menu__item:focus-visible {
+  outline: 2px solid var(--accent-orange);
+  outline-offset: 2px;
+}
+
+/* + button */
+.icon-btn {
+  width: 56px;
+  background: var(--btn-bg);
+  border: 1px solid var(--border);
+}
+
+.icon-btn:hover,
+.icon-btn.is-active {
+  background: var(--btn-active);
+}
+
+/* Inspiration */
+.pill-btn {
+  padding: 0 var(--space-4);
+  background: var(--btn-bg);
+  border: 1px solid var(--border);
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.pill-btn:hover {
+  background: #f6f6f6;
+}
+
+.pill-btn__bolt {
+  color: var(--accent-green);
+}
+
+.muted-icon {
+  color: var(--icon);
+}
+
+/* Brainwave 2.5 */
+.ghost-btn {
+  padding: 0 var(--space-3);
+  background: transparent;
+  border: none;
+  font-size: 1.125rem;
+  font-weight: 500;
+  gap: var(--space-6);
+}
+
+.ghost-btn:hover {
+  background: #f4f4f4;
+}
+
+/* mic / stop */
+.plain-btn {
+  width: 44px;
+  background: transparent;
+  border: none;
+  color: var(--icon);
+}
+
+.plain-btn:hover {
+  background: #f4f4f4;
+  color: var(--text);
+}
+
+/* send */
+.send-btn {
+  width: 58px;
+  background: var(--send-bg);
+  border: 1px solid #dcdcdc;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    var(--shadow-sm);
+}
+
+.send-btn:hover:not(:disabled) {
+  background: #e0e0e0;
+}
+
+/* ---------- disabled / recording ---------- */
+button:disabled {
+  cursor: default;
+}
+
+.icon-btn:disabled,
+.pill-btn:disabled,
+.ghost-btn:disabled {
+  opacity: 0.35;
+}
+
+.send-btn:disabled {
+  opacity: 0.55;
+}
+
+/* while recording the send button keeps its normal look (see screenshot) */
+.is-recording .send-btn:disabled {
+  opacity: 1;
+}
+
+.is-recording .pill-btn__bolt {
+  color: inherit;
+}
+
+/* ---------- dropdown menu ---------- */
+.menu {
+  position: absolute;
+  z-index: 10;
+  min-width: 290px;
+  padding: var(--space-2);
+  list-style: none;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  animation: menu-in 0.14s ease-out;
+}
+
+.menu--up {
+  bottom: calc(100% + 12px);
+  left: -10px;
+}
+
+.menu--down {
+  top: calc(100% + 8px);
+}
+
+.menu--right {
+  right: 0;
+  min-width: 200px;
+}
+
+.menu__item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 1.0625rem;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.menu__item:hover {
+  background: #f3f3f3;
+}
+
+.menu__item.is-selected {
+  font-weight: 600;
+}
+
+.menu__icon {
+  flex: none;
+  color: var(--icon);
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 560px) {
+  .App {
+    margin-inline: var(--space-4);
+  }
+  .icon-btn,
+  .pill-btn,
+  .ghost-btn,
+  .plain-btn,
+  .send-btn {
+    height: 44px;
+  }
+  .icon-btn {
+    width: 44px;
+  }
+  .send-btn {
+    width: 46px;
+  }
+  .pill-btn,
+  .ghost-btn {
+    font-size: 1rem;
+    padding: 0 var(--space-2);
+    gap: var(--space-2);
+  }
+  .composer__group {
+    gap: var(--space-2);
+  }
+}

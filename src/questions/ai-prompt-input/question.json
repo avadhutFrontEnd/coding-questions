@@ -1,0 +1,12 @@
+{
+  "title": "AI Prompt Input",
+  "difficulty": "medium",
+  "tags": [
+    "forms",
+    "popover",
+    "a11y",
+    "styling"
+  ],
+  "prompt": "Build a chat-style prompt composer: an auto-growing textarea, a + button that opens an attachments menu, an Inspiration button, a model picker, a mic button and a send button. Enter submits (Shift+Enter adds a new line). Typed text is grey when the box is unfocused and dark when focused. Clicking the mic starts voice input: show a listening dot, a live transcript (still-being-recognised words blurred), dim the toolbar and turn the mic into a cancel (X) button. Close menus on outside click and Escape.",
+  "links": []
+}

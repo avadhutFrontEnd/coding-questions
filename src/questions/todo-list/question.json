@@ -1,0 +1,16 @@
+{
+  "title": "Todo List",
+  "difficulty": "easy",
+  "tags": [
+    "state",
+    "lists",
+    "forms"
+  ],
+  "prompt": "Build a todo list: add, toggle complete, delete and filter (all / active / completed) todos.",
+  "links": [
+    {
+      "title": "CodeSandbox",
+      "url": "https://codesandbox.io/p/sandbox/8pdfzx"
+    }
+  ]
+}

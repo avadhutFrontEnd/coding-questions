@@ -1,0 +1,311 @@
+/* Same look as ai-prompt-input/v1-styled-composer, applied to the todo list. */
+:root {
+  --bg-base: #e3e3e3;
+  --bg-peach: #f5a691;
+  --bg-lavender: #be9dee;
+  --bg-pink: #f0d8dd;
+  --bg-gray: #f0f0f0;
+
+  --background-main: radial-gradient(
+      ellipse 55% 45% at 5% 100%,
+      rgba(245, 166, 145, 0.65),
+      transparent 80%
+    ),
+    radial-gradient(
+      ellipse 60% 50% at 100% 100%,
+      rgba(190, 157, 238, 0.65),
+      transparent 80%
+    ),
+    linear-gradient(180deg, #e3e3e3 0%, #e3e3e3 55%, #e9e1e6 100%);
+
+  --card: #fdfdfd;
+  --text: #111111;
+  --placeholder: #8a8a8a;
+  --icon: #6b6b6b;
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+  --border: #e4e4e4;
+  --btn-bg: #ffffff;
+  --send-bg: #e9e9e9;
+  --accent-orange: #f0641e;
+
+  /* ---------- radius ---------- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 999px;
+
+  /* ---------- shadows ---------- */
+  --shadow-sm: 0 1px 3px rgba(32, 52, 58, 0.05);
+  --shadow-md: 0 4px 12px rgba(32, 52, 58, 0.07);
+  --shadow-lg: 0 12px 28px rgba(32, 52, 58, 0.1);
+
+  /* ---------- spacing ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--background-main);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* plain light gray, like the screenshot */
+body[data-bg="gray"] {
+  background: var(--bg-gray);
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+input:focus {
+  outline: none;
+}
+
+/* ---------- background switch (top) ---------- */
+.bg-switch {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-md);
+}
+
+.bg-switch__option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-full);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--icon);
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.bg-switch__option:hover {
+  color: var(--text);
+}
+
+.bg-switch__option.is-selected {
+  background: #ffffff;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+
+.bg-switch__swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.bg-switch__swatch--gradient {
+  background: linear-gradient(135deg, var(--bg-peach), var(--bg-lavender));
+}
+
+.bg-switch__swatch--gray {
+  background: var(--bg-gray);
+}
+
+/* ---------- card ---------- */
+.App {
+  max-width: 560px;
+  margin: 96px auto var(--space-12);
+  padding: var(--space-6) var(--space-5) var(--space-5);
+  background: var(--card);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.todo__title {
+  padding: 0 var(--space-1);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+/* ---------- add form (looks like the composer) ---------- */
+.todo__form {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0 0 0 var(--space-1);
+}
+
+.todo__input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font-size: 1.125rem;
+  caret-color: var(--accent-orange);
+  /* typed text is grey while unfocused, dark when focused */
+  color: var(--placeholder);
+  transition: color 0.15s;
+}
+
+.todo__input:focus {
+  color: var(--text);
+}
+
+.todo__input::placeholder {
+  color: var(--placeholder);
+}
+
+/* ---------- buttons ---------- */
+.add-btn,
+.delete-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    opacity 0.15s,
+    color 0.15s;
+}
+
+/* "+ Add" button, same raised grey style as the composer's send button */
+.add-btn {
+  gap: var(--space-2);
+  height: 52px;
+  padding: 0 var(--space-5) 0 var(--space-4);
+  background: var(--send-bg);
+  border: 1px solid #dcdcdc;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    var(--shadow-sm);
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+
+.add-btn:hover:not(:disabled) {
+  background: #e0e0e0;
+}
+
+.add-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* "Delete": no border at rest, red border + tint on hover */
+.delete-btn {
+  gap: var(--space-2);
+  height: 36px;
+  padding: 0 var(--space-3) 0 var(--space-2);
+  background: transparent;
+  border: 1px solid transparent; /* keeps size stable when the hover border appears */
+  border-radius: var(--radius-sm);
+  color: var(--icon);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.delete-btn:hover {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger);
+}
+
+.delete-btn:active {
+  transform: scale(0.97);
+}
+
+.add-btn:focus-visible,
+.delete-btn:focus-visible,
+.bg-switch__option:focus-visible {
+  outline: 2px solid var(--accent-orange);
+  outline-offset: 2px;
+}
+
+/* ---------- list ---------- */
+.todo__empty {
+  padding: var(--space-6);
+  text-align: center;
+  color: var(--placeholder);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.todo__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.todo__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  background: var(--btn-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: background-color 0.15s;
+}
+
+.todo__item:hover {
+  background: #f8f8f8;
+}
+
+.todo__label {
+  flex: 1;
+  font-size: 1.0625rem;
+  word-break: break-word;
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 600px) {
+  .App {
+    margin-inline: var(--space-4);
+  }
+  .add-btn {
+    padding: 0 var(--space-4) 0 var(--space-3);
+    height: 44px;
+  }
+}
